@@ -1,0 +1,90 @@
+---
+title: "Send email from your own mailbox"
+sidebarTitle: "Send from your mailbox"
+description: "Connect your Gmail or Outlook so customer emails from GainTrace come from your own address, show in your Sent folder, and get replies in your inbox."
+keywords: ["send from Gmail", "send from Outlook", "connect my email", "send as CSM", "company owner's mailbox", "personal email sending", "Sent folder", "send from my own address"]
+---
+
+{/* docs-meta: routes=[/settings?section=email-calendar]; sources=[src/components/settings/EmailCalendarSection.tsx, src/lib/email/send-as-mailbox.ts, src/lib/email/outbound-service.ts, src/lib/flows/engine-internal.ts, src/lib/surveys/sender.ts, src/lib/surveys/replies.ts, src/lib/approvals/executors.ts, src/lib/plans/reminders.ts] reviewed=2026-12 */}
+
+Connect your Gmail or Outlook, and emails GainTrace sends to your customers for you can come from your own address. They look like emails you wrote yourself, show in your **Sent** folder, and replies come back to your inbox.
+
+This is for one person's mailbox. To send from a shared company address instead, see [Send email from your own domain](/help/admin/email-domain). You can use both.
+
+## What you'll need
+
+- A Gmail account in Google Workspace, or a Microsoft 365 account.
+- **For Google:** an owner or admin sets up [your Google OAuth client](/help/integrations/google-oauth-client) once for the workspace.
+- **For Microsoft:** connect your own account. A connection an admin makes for the whole organization only reads email. It can't send.
+
+Each person connects their own mailbox. Nobody can connect or send from yours for you.
+
+## Connect your mailbox
+
+<Steps>
+  <Step title="Open the settings">
+    Go to **Settings > Email & Calendar**.
+  </Step>
+  <Step title="Choose your provider">
+    Under **Connect an account**, choose **Google Workspace** or **Microsoft 365**. For Microsoft, choose **Just my mailbox**.
+  </Step>
+  <Step title="Approve access">
+    Sign in and approve all the permissions, including sending. If you leave sending out, GainTrace can read your customer email but can't send from your address.
+  </Step>
+  <Step title="Allow automatic emails">
+    On your account, turn on **Let flows and survey invitations send from this mailbox**. It's off until you turn it on, and only you can change it.
+  </Step>
+</Steps>
+
+Connecting also brings your customer email and meetings into GainTrace. To see what's stored and what isn't, read [Connect email and calendar](/help/integrations/email-calendar).
+
+## Which emails use it
+
+| Email | Comes from your mailbox when |
+| --- | --- |
+| An email you write with Trace AI, or approve in Triage | Your mailbox is connected |
+| A reply you send to survey feedback | Your mailbox is connected |
+| A [flow](/help/automation/flows) email for a Company you own | You turned on the setting above, and the step's **Send from** is **Company owner's mailbox** |
+| A [survey](/help/surveys/deliver) invitation for a Company you own | You turned on the setting above, and the survey's **Send invitations as** is **The Company's CSM** |
+| A [plan](/help/success/share-plan#reminders) reminder for a plan you own | You turned on the setting above, and the reminder sender is **The plan owner's connected mailbox** |
+
+Flow emails that someone else approves still come from the sender set on the step, not from the person who approves them.
+
+Test emails never come from anyone's mailbox.
+
+## If your mailbox can't send
+
+GainTrace still sends the email. It goes from your workspace's own domain if that's set up, and otherwise from GainTrace's address. This happens when:
+
+- you haven't connected a mailbox, or the connection has an error
+- you didn't approve sending
+- the setting for flows and survey invitations is off
+- the Company has no owner
+
+## Good to know
+
+- **Unsubscribes and limits still apply.** Emails sent this way have an unsubscribe link, and the [weekly email cap](/help/admin/email-domain#protect-your-reputation) works the same.
+- **Your provider's limits apply too.** Google and Microsoft limit how much one mailbox can send. For large sends, use your own domain.
+- **More than one mailbox:** GainTrace sends from the one that was updated most recently. If you want a certain address to be used, connect only that one.
+
+## Troubleshooting
+
+**Emails still come from GainTrace's address.** Check that your account shows no error in **Settings > Email & Calendar**, that the setting is on, and that you're the Company's owner. For flows and surveys, also check the sender on the step or survey.
+
+**I can't choose Google Workspace.** An owner or admin needs to set up [your Google OAuth client](/help/integrations/google-oauth-client) first.
+
+**It stopped sending from my address.** Your access may have expired or been removed. Disconnect the account and connect it again, approving every permission.
+
+## FAQ
+
+**Can teammates send from my address?** No one can choose to. If you turn on the setting, flows, surveys and plan reminders can send from it for Companies and plans you own.
+
+**Will GainTrace email my customers without asking me?** Only if you turn on the setting and your workspace has automatic emails set to use the owner's mailbox. Turn it off at any time.
+
+**Can I send from a shared inbox, such as success@?** Use [your own domain](/help/admin/email-domain) for that.
+
+## Related
+
+- [Send email from your own domain](/help/admin/email-domain)
+- [Connect email and calendar](/help/integrations/email-calendar)
+- [Your Google OAuth client](/help/integrations/google-oauth-client)

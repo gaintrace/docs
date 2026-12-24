@@ -7,9 +7,13 @@ keywords: ["send email from own domain", "white-label email", "custom email doma
 
 {/* docs-meta: routes=[/settings?section=email-sending, /settings?section=email-identity]; sources=[src/components/settings/EmailSendingSection.tsx, src/lib/email/sending-domain.ts, src/lib/email/domain-usage.ts, src/lib/email/outbound-service.ts, src/lib/email/deliverability.ts, src/lib/flows/engine-internal.ts, src/components/flows/EmailStepFields.tsx, src/lib/plans/deliveries.ts] reviewed=2026-12 */}
 
-Connect your own domain so your customers see emails from your company, such as `hello@mail.acme.com`, instead of GainTrace's address. It covers the emails GainTrace sends for you: surveys, plans and reviews, flows, and emails your team approves.
+Connect your own domain so your customers see emails from your company, such as <code>hello<span>@</span>mail.acme.com</code>, instead of GainTrace's address. It covers the emails GainTrace sends for you: surveys, plans and reviews, flows, and emails your team approves.
 
-Sending from your own domain is included in every paid plan, with no add-on. On Free, emails go from `noreply@alerts.gaintrace.com`.
+Sending from your own domain is included in every paid plan, with no add-on. On Free, emails go from <code>noreply<span>@</span>alerts.gaintrace.com</code>.
+
+<Tip>
+  To send from one person's Gmail or Outlook instead, see [Send email from your own mailbox](/help/admin/send-from-mailbox).
+</Tip>
 
 ## What you'll need
 
@@ -24,9 +28,9 @@ You can connect one domain per workspace, either your main domain or a subdomain
 | Use | Example | Good for |
 | --- | --- | --- |
 | A subdomain | `mail.acme.com` | Most teams. It keeps these emails' reputation apart from your team's everyday mail. |
-| Your main domain | `acme.com` | Emails that should come from a teammate's real address, such as `priya@acme.com`. |
+| Your main domain | `acme.com` | Emails that should come from a teammate's real address, such as <code>priya<span>@</span>acme.com</code>. |
 
-GainTrace uses a teammate's own address only when it's on exactly the domain you connected. If you connect `mail.acme.com`, an email in Priya's name goes from your default address, not from `priya@acme.com`.
+GainTrace uses a teammate's own address only when it's on exactly the domain you connected. If you connect `mail.acme.com`, an email in Priya's name goes from your default address, not from <code>priya<span>@</span>acme.com</code>.
 
 ## Connect your domain
 
@@ -70,7 +74,7 @@ Under **Send from**, followed by your domain, each kind of email has its own swi
 
 To give one kind its own address, such as `surveys@` or `success@`, choose **Change** next to it. Anything without its own address uses your **Default address**, which starts as `hello@`. If you turn a switch off, that kind goes from GainTrace's address.
 
-**Flows** are different. You choose the sender on each email step, under **Send from**: GainTrace's address, your domain, or the Company owner's mailbox. New steps start on GainTrace's address, so change it if you want your domain. To use the owner's mailbox, the owner must connect Gmail or Outlook and allow it in **Settings > Email & calendar**. Until then, the email comes from your domain or GainTrace's address.
+**Flows** are different. You choose the sender on each email step, under **Send from**: GainTrace's address, your domain, or the Company owner's mailbox. New steps start on GainTrace's address, so change it if you want your domain. To use the owner's mailbox, the owner must connect Gmail or Outlook and [allow it](/help/admin/send-from-mailbox) in **Settings > Email & Calendar**. Until then, the email comes from your domain or GainTrace's address.
 
 To set the **Sender name** and **Logo** your customers see, go to **Settings > Email identity**.
 
@@ -89,7 +93,7 @@ Emails to your own team always use GainTrace's address: sign-in codes, invitatio
 | Review emails and access codes | The address it was sent from |
 
 <Warning>
-  Connecting your domain lets GainTrace send from it. It doesn't create an inbox. If `hello@mail.acme.com` can't receive mail, replies to it bounce, so set up that inbox or forward it before you start sending.
+  Connecting your domain lets GainTrace send from it. It doesn't create an inbox. If <code>hello<span>@</span>mail.acme.com</code> can't receive mail, replies to it bounce, so set up that inbox or forward it before you start sending.
 </Warning>
 
 ## If your domain stops working
@@ -136,7 +140,7 @@ Hiding "Powered by GainTrace" also needs the add-on. See [Custom domain](/help/s
 
 **It says "Not verified in time".** The records weren't found within 14 days. Connect the domain again. You'll get new records, so replace the old ones.
 
-**It says the domain is in use elsewhere.** Add the TXT record shown to prove you own it, then choose **Check and connect**. If another workspace is already sending from the domain, contact support@gaintrace.com.
+**It says the domain is in use elsewhere.** Add the TXT record shown to prove you own it, then choose **Check and connect**. If another workspace is already sending from the domain, [contact us](https://gaintrace.com/contact).
 
 **Emails still come from GainTrace.** Check that the domain says **Verified** and that the switch for that kind of email is on. For a flow, check **Send from** on the email step.
 
@@ -150,6 +154,7 @@ Hiding "Powered by GainTrace" also needs the add-on. See [Custom domain](/help/s
 
 ## Related
 
+- [Send email from your own mailbox](/help/admin/send-from-mailbox)
 - [Custom domain for portals and surveys](/help/surveys/custom-domain)
 - [Send surveys](/help/surveys/deliver)
 - [Flows](/help/automation/flows)

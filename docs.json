@@ -154,12 +154,18 @@
             ]
           },
           {
+            "group": "Sending email",
+            "pages": [
+              "help/admin/email-domain",
+              "help/admin/send-from-mailbox"
+            ]
+          },
+          {
             "group": "Workspace admin",
             "pages": [
               "help/admin/members",
               "help/admin/teams",
               "help/admin/billing",
-              "help/admin/email-domain",
               "help/admin/governance",
               "help/admin/data-residency"
             ]
