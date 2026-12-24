@@ -1,0 +1,129 @@
+---
+title: "Connect LogRocket to GainTrace"
+sidebarTitle: "LogRocket"
+description: "See what customers did before the call: LogRocket sessions, rage clicks, errors and replays on every Company and Person."
+keywords: ["LogRocket integration", "GainTrace LogRocket", "session replay", "rage clicks", "dead clicks", "watch customer sessions", "LogRocket API key", "LogRocket App ID", "feature use"]
+---
+
+{/* docs-meta: routes=[/integrations, /integrations/[connectionId], /companies/[id]?tab=replays, /people/[id]?tab=replays]; sources=[src/lib/gt/logrocket-source.ts, src/lib/gt/logrocket/sessions.ts, src/lib/gt/logrocket/ingest.ts, src/lib/logrocket/settings.ts, src/lib/identity/source-identity.ts, src/lib/session-replay/replay-window.ts, src/components/integrations/LogRocketSettingsSection.tsx, src/components/accounts/session-replays.tsx] reviewed=2026-12 */}
+
+Connect LogRocket to see what each customer did in your product, right on their Company and Person pages. You can tell who got stuck, watch the replay before a call, and count feature use without asking engineering.
+
+LogRocket is available on every GainTrace plan, including Free, where it counts as one of your connected sources.
+
+## What you'll need
+
+- **In GainTrace:** permission to manage integrations. Owners and admins have it by default.
+- **In LogRocket:** your **App ID**, which looks like `acme/web-app`, and an **API key**. Create the key in LogRocket under **Settings > API Keys**. Its role needs the **Session Playback** and **Dashboard Features** permissions.
+- **In your product:** a call to `LogRocket.identify()` when someone signs in. GainTrace only imports sessions of people you identify.
+
+<Tip>
+  Send the user's work email, and a trait that names their company, in `LogRocket.identify()`. For example: `LogRocket.identify(user.id, { email: user.email, company: account.name })`. This is what lets GainTrace put each session on the right Company.
+</Tip>
+
+## Connect LogRocket
+
+<Steps>
+  <Step title="Pick LogRocket">
+    Open **Integrations** and choose **LogRocket**.
+  </Step>
+  <Step title="Add your App ID and API key">
+    Paste both. A link copied from your LogRocket dashboard also works as the App ID. To bring in more history, set **Import sessions from**. Without a date, GainTrace imports the last 30 days.
+  </Step>
+  <Step title="Choose what to import">
+    GainTrace checks the key with LogRocket, then waits for you. Choose **Set filters** to import only what matches, or **Sync everything**. Nothing is imported until you choose.
+  </Step>
+  <Step title="Check that companies match">
+    When the first sync finishes, the connection shows **Healthy**. Look under **Companies** on the same page and link any value marked **No company**.
+  </Step>
+</Steps>
+
+## What you get
+
+| From LogRocket | In GainTrace |
+| --- | --- |
+| A session | An activity on the Company and the Person, with its length and browser, and a replay on their **Replays** tab |
+| Rage clicks, dead clicks and errors | A label on the session, and a **Had trouble** filter on the **Replays** tab |
+| Custom events, pages and clicks you choose to follow | Feature use for the Company and the Person |
+| Any session | A newer **Last seen** for the Person, and one active day toward their engagement |
+
+GainTrace only reads from LogRocket. It never changes anything there, and it doesn't store IP addresses.
+
+## Watch a replay
+
+Open a Company or a Person, go to **Replays**, and choose a session. The replay opens in a LogRocket window over the page. The bar above the list lets you move to the newer or older replay, bring the window forward with **Show window**, or close it.
+
+You need to be signed in to LogRocket to watch. LogRocket doesn't allow its player inside other products, so the replay can't play in the GainTrace page itself. If your browser blocks the window, the replay opens in a new tab instead.
+
+## How sessions find the right Company
+
+GainTrace never creates a Company from LogRocket. It matches each session to a Company you already have, using the strongest match it finds:
+
+1. A company you linked by hand on the connection page.
+2. A company trait, compared with your GainTrace company ID, your own company ID, the record ID in your CRM or billing tool, the company's domain, and then its name.
+3. The Company the Person already belongs to.
+4. The domain of their work email. Personal addresses such as Gmail are ignored.
+
+People are matched by email, so someone your CRM already added isn't duplicated. If they're new and their Company is known, GainTrace adds them. It fills in blank fields and never replaces a name, email, phone or role that's already there.
+
+If no Company matches, the session waits. Once you add or link the Company, its past sessions move over on their own. If two Companies match equally well, GainTrace doesn't guess, and shows **more than one company fits** so you can pick.
+
+To change how matching works, open the connection from **Integrations** and go to **Companies**. Choose the **User trait that names the company**, or link a value to a Company yourself.
+
+## Follow features
+
+Under **Feature use** on the connection page, choose **Add feature** to count something as use of a feature. You can follow up to 10.
+
+| Type | Matches |
+| --- | --- |
+| **Custom event** | An event sent with `LogRocket.track()`, by its name |
+| **Page** | Any page whose URL contains your text, such as `/reports` |
+| **Click on** | A click on an element with exactly this text, such as `Export` |
+
+New features count from the next sync on, so older sessions you already imported aren't counted.
+
+## Choose which sessions to import
+
+Open the connection and go to **Filters**. You can filter by:
+
+- **Companies**, to import sessions only for Companies that match, such as those on an Enterprise plan.
+- **Sessions**, by email, name, trait, length, friction, browser, country and more. For example, leave out your testers with `email` **does not contain** `+test`.
+- **Events**, by feature.
+
+When a session is left out, the feature use in it is left out too. Changing a filter reads LogRocket again. Sessions you already imported stay. See [Ingestion filters](/help/integrations/ingestion-filters).
+
+## Replace the API key
+
+If LogRocket rejects the key, or you rotate it, open the connection and paste the new one under **API key**, then choose **Replace key**. GainTrace checks it with LogRocket first. Your sessions and matched companies stay as they are.
+
+<Warning>
+  Don't connect LogRocket a second time to change the key. That creates a separate connection, without the companies you matched.
+</Warning>
+
+## Limits
+
+- **Anonymous visitors aren't imported.** Only sessions with `LogRocket.identify()` come in.
+- **Your own team is left out.** Sessions from your team's work email domain don't count as customer usage. Teammates using a personal address, such as Gmail, do count, so filter them out by email.
+- **Sessions arrive after an hour.** GainTrace waits until a session is an hour old, so it has finished, and brings it in on the next sync. LogRocket syncs every 2 hours on the paid plan, and every 12 hours on Free.
+- **A long history takes several syncs.** LogRocket allows about 10 searches a minute for each key, so GainTrace imports the newest sessions first and works back.
+- **History depends on your LogRocket plan.** GainTrace can't import sessions LogRocket no longer keeps.
+- **Failed network requests aren't labeled.** LogRocket's search can't find them in past sessions. You can still see them in the replay.
+
+## FAQ
+
+**Why don't I see any sessions?** Check that your product calls `LogRocket.identify()`, that the sessions are more than an hour old, and that their companies are matched under **Companies** on the connection page. If you set filters, check that they don't leave everything out.
+
+**Why does a value show "No company"?** No Company in GainTrace matches that trait. Link it to a Company on the connection page, or connect your CRM first so the Company exists.
+
+**Can teammates without a LogRocket account see the sessions?** Yes. They can see who used the product, when, for how long and what went wrong. They need a LogRocket sign-in only to watch the replay.
+
+**Who can see replays?** Anyone whose role can view Companies. To restrict replays, assign a [custom role](/help/admin/members#create-a-custom-role) without that permission.
+
+**What happens if I disconnect LogRocket?** Syncing stops. You can connect it again later, but you'll need to link companies and add features again. To end GainTrace's access for good, also revoke the API key in LogRocket under **Settings > API Keys**.
+
+## Related
+
+- [Ingestion filters](/help/integrations/ingestion-filters)
+- [Companies](/help/records/companies) and [People](/help/records/people)
+- [Adoption](/help/accounts/adoption)
+- [PostHog](/help/integrations/posthog) and [Mixpanel](/help/integrations/mixpanel)

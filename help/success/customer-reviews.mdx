@@ -1,0 +1,118 @@
+---
+title: "Customer reviews"
+description: "Prepare a business review, QBR or renewal review from live data, get it approved, and send or present it to your customer."
+keywords: ["QBR", "business review", "quarterly business review", "renewal review", "review approval", "review tiers", "schedule review", "QBR PDF", "QBR PowerPoint"]
+---
+
+{/* docs-meta: routes=[/plans/reviews, /plans/[planId]/reviews/[reviewId]]; sources=[src/lib/plans/derive.ts, src/lib/plans/review-cadence.ts, src/lib/plans/review-tiers.ts, src/lib/plans/review-cores.ts, src/lib/plans/review-flags.ts, src/lib/plans/deliveries.ts, src/lib/plans/review-projection.ts, src/lib/plans/actions/reviews.ts, src/app/(dashboard)/plans/reviews/ReviewsClient.tsx, src/app/(dashboard)/plans/[planId]/reviews/[reviewId]/ReviewComposerClient.tsx] reviewed=2026-12 */}
+
+A review shows your customer what happened since the last one, where their goals stand, and what comes next. GainTrace fills in the numbers from the Company's [plan](/help/success/success-plans). You write the story, then present it, send it or share a link.
+
+## What you'll need
+
+- A plan for the Company.
+- Any owner, admin or member can prepare a review. Only owners and admins can approve one, when approval is required.
+
+## When GainTrace suggests a review
+
+| Review | Suggested when |
+| --- | --- |
+| **Business review** | It's time for the next one. Quarterly by default. |
+| **Renewal review** | The plan moves into Renewal, 120 days before the renewal date. A plan started later than that doesn't get one. |
+| **Save review** | A champion is marked as **Left**, or nothing has happened for 60 days and there's been no review in 90 |
+| **Onboarding review** | A plan goes straight from Onboarding to Renewal without a review |
+
+You can start any of them yourself, at any time, from **Start** in the plan's **Reviews** section on the **Internal** tab. Do this for the review at the end of onboarding, because GainTrace rarely suggests it.
+
+To change how often business reviews are suggested, an admin goes to **Settings > Customer portal > Reminders** and picks monthly, quarterly, twice a year or off.
+
+## Prepare and send a review
+
+<Steps>
+  <Step title="Prepare it">
+    Choose **Prepare** on a suggested review, or start a new one. If you don't need it, choose **Skip** and give a reason.
+  </Step>
+  <Step title="Write the story">
+    The numbers come from live data, and you can't type over them. Write the opening line, usage story, next period and what you need from the customer. **Draft with Trace AI** can write a first version. **Refresh data** updates the numbers and keeps your words.
+  </Step>
+  <Step title="Check what the customer will see">
+    Choose **Present** to go through it slide by slide. To reorder, hide or add slides, choose **Edit deck**.
+  </Step>
+  <Step title="Get it approved">
+    Choose **Mark ready** or **Request review**, depending on the Company's [tier](#who-needs-to-approve).
+  </Step>
+  <Step title="Send it">
+    Choose the people to send it to, then send it now or schedule it. You can also share a link, or present it live and choose **Mark as sent**.
+  </Step>
+</Steps>
+
+The email has your cover note, a link, and a PDF when it's ready. People need to be on the plan with an email address to receive it. A scheduled review can arrive up to about an hour after the time you picked.
+
+<Note>
+  Review emails count toward the **Weekly email cap**, which is 2 automated emails per person unless you change it. Anyone who has reached it won't get the email. If someone says they didn't get it, send them the link.
+</Note>
+
+<Warning>
+  Once a review is sent, you can't edit it. It's the record of what the customer saw. Items under **Next period** become steps on the plan.
+</Warning>
+
+### What stays private
+
+Customers don't see the Company's health score, churn risk, what role you've given each person, or their fee.
+
+They do see the renewal date, on the Summary slide. To leave it out, hide that slide in **Edit deck**.
+
+<Note>
+  An objective that tracks the health score is hidden in a shared plan, but it does appear in a review. If you use one, check the review before you send it.
+</Note>
+
+## Who needs to approve
+
+Tiers decide which reviews need a second person. GainTrace starts you with four, based on ARR:
+
+| Tier | ARR | Approval |
+| --- | --- | --- |
+| Strategic | 100K and up | Required |
+| Mid-market | 25K to 100K | Not needed |
+| SMB | 10K to 25K | Not needed |
+| Tech-touch | Under 10K | Not needed |
+
+Admins can change these with **Review tiers** on the **Reviews** page. There are three settings:
+
+- **No approval needed.** The author chooses **Mark ready**.
+- **Approval required.** The author chooses **Request review**, and an owner or admin approves it or requests changes. If you name a reviewer, only that person can decide.
+- **Sends itself when nothing is flagged.** The review is scheduled for the next 9:00 in your workspace's time zone, without anyone approving it. It waits for a person if a goal is behind, the value is below the fee, there's a new sponsor, or the cover note is missing or was written by Trace AI and nobody has read it.
+
+You can't approve your own review, even as an owner. If only one person in your workspace can approve, invite another admin or change the tier.
+
+If you edit a review after it's approved or scheduled, it goes back to draft and the send is canceled.
+
+## Work through many reviews
+
+Choose **Plans > Reviews** to see every review in one place: what's waiting for approval, what's been sent, and how many Companies you've reviewed against your target. You can draft reviews for a whole tier there, up to 150 at a time. These drafts have the numbers but no written story.
+
+## Download it
+
+From a review, choose **Download PDF** or **Download PowerPoint**. Copies made before approval are marked "Draft, not approved". Customers can download the PDF from their link, but not the PowerPoint.
+
+## Troubleshooting
+
+**"Can't share this review yet."** It needs to be approved first. Choose **Request review** or **Mark ready**.
+
+**"Can't approve your own review."** Ask another owner or admin to approve it.
+
+**"Can't send this review."** Nobody on the plan has an email address. Add someone in the **Share** window.
+
+## FAQ
+
+**Can I turn off suggested business reviews?** Yes. Set the frequency to **Off**. GainTrace still suggests renewal and save reviews.
+
+**Does a review link expire?** No. It works until you stop sharing it or remove the plan. A passcode or named viewers applies to the plan and all its reviews, so changing it in one place changes it everywhere.
+
+**Can I fix a mistake after sending?** Not in the same review. Start a new one and send that.
+
+## Related
+
+- [Plans](/help/success/success-plans)
+- [Share a plan with your customer](/help/success/share-plan)
+- [Trace AI on plans](/help/success/trace-ai-plans)

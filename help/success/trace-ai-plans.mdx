@@ -1,0 +1,98 @@
+---
+title: "Trace AI on plans"
+description: "Let Trace AI draft plans, prepare reviews, close finished steps and watch for risk. Choose what it does alone and what it asks you first."
+keywords: ["Trace AI plans", "agent processes", "AI success plan", "AI QBR", "automatic plan creation", "risk watch", "meeting brief", "AI approval"]
+---
+
+{/* docs-meta: routes=[/settings?section=agent-processes, /plans/[planId]]; sources=[src/lib/agent-runs/processes/settings-contract.ts, src/components/settings/agents/AgentProcessesSection.tsx, src/lib/plans/agent/create/run.ts, src/lib/plans/agent/keep-true/decide.ts, src/lib/plans/agent/risk/run.ts, src/lib/plans/agent/brief/window.ts, src/components/plans/room/trace-ai.tsx] reviewed=2026-12 */}
+
+Trace AI can do the routine work on your [plans](/help/success/success-plans), such as drafting them, preparing reviews and closing finished steps. Everything here is off until an admin turns it on, and you choose which jobs need your OK.
+
+## Turn it on
+
+<Steps>
+  <Step title="Open the settings">
+    As an owner or admin, go to **Settings > Agent processes**. Trace AI must be on for your workspace.
+  </Step>
+  <Step title="Turn on the jobs you want">
+    Start with one or two. **Keep plans true** is a good first choice, because most of it stays inside your team.
+  </Step>
+  <Step title="Choose how much it does alone">
+    Set each action to one of the modes below, then choose **Save processes**.
+  </Step>
+</Steps>
+
+| Mode | What happens |
+| --- | --- |
+| **Automatic** | Trace AI does it and shows you afterwards. For customer emails, this reads **Send without asking**. |
+| **Ask first** | Trace AI waits for your approval in [Triage](/help/accounts/triage), and in Slack or Teams if connected |
+| **Off** | Trace AI doesn't do it |
+
+<Note>
+  **Turn on for all plans**, on a plan's **Internal** tab, turns on every job for every plan in your workspace, not only the one you're looking at.
+</Note>
+
+## What it can do
+
+| Job | What Trace AI does | When you first turn it on |
+| --- | --- | --- |
+| **Plan reviews** | Prepares a [review](/help/success/customer-reviews), writes a cover note and finds a reviewer | Asks before sending |
+| | Follows up with people who haven't opened it, after 5 days. It writes to at most two people, once each | Asks each time |
+| **Create plans for new customers** | Drafts a plan when a deal is won or a Company becomes a customer | Drafts by itself |
+| **Keep plans true** | Links steps to tickets and tasks, and closes them when that work is done | Works by itself, but asks before closing a step the customer can see |
+| | Reminds your team, and flags steps 3 or more days late | Works by itself |
+| | Asks customers for late numbers, and reminds them about steps due soon if the plan's own early reminders are off | Asks each time |
+| **Risk watch** | Adds tasks for the plan's owner and suggests a save review | Works by itself |
+| | Suggests changes to the plan | Asks each time |
+| **Briefs** | Sends you a brief before customer meetings and a Monday summary | Works by itself |
+
+### Drafted plans
+
+A plan Trace AI drafts is private until you share it. Open it and choose **Keep plan** or **Discard draft**. If you discard it, Trace AI usually won't draft another for that Company.
+
+The Company needs a CSM who is a member of your workspace. If it has none, Trace AI waits 7 days, then tells your owners and admins.
+
+### Briefs
+
+A meeting brief arrives at 8:00 in your workspace's time zone on the day of the meeting. The summary arrives on Monday from 8:00. You get them in GainTrace, and in Slack or Teams if connected, but not by email. Each person can mute theirs from **This week** on the Plans page.
+
+## What reaches customers
+
+Trace AI never shares a plan with a customer. It always asks before it follows up on a review or changes a plan because of risk.
+
+Some emails can go out without anyone approving each one. You control all of them:
+
+- **Reviews in a "Sends itself when nothing is flagged" tier.** Change this in **Review tiers**.
+- **Customer reminders set to "Send without asking".** Change this in **Settings > Agent processes**.
+- **Standard step reminders.** These aren't part of Trace AI and are on by default. See [Reminders](/help/success/share-plan#reminders).
+
+## Stay in control of one plan
+
+On the plan's **Internal** tab, under **Trace AI**, you can:
+
+- **Pause on this plan**, to stop all jobs there.
+- **Take over this review**, to finish it yourself.
+- **Undo** something Trace AI did.
+
+Trace AI won't replace a cover note a person wrote.
+
+## Limits
+
+- At most 5 requests wait for one person at a time.
+- Trace AI drafts up to 10 plans an hour and 50 a day.
+- Risk watch adds at most 2 tasks a week to a plan, and 3 suggested changes every 30 days.
+
+## FAQ
+
+**Does it create plans for customers I already have?** Only recent ones. When you turn it on, it looks back 14 days. For the rest, use **Bulk start** on the Plans page.
+
+**Why hasn't Trace AI drafted a plan?** Check that the job is on, that the Company has a CSM who's a member of your workspace, and that it doesn't already have a plan.
+
+**Does Trace AI make up numbers in a review?** The numbers come from your data, not from Trace AI. It writes the words around them, so read them before you send.
+
+## Related
+
+- [Plans](/help/success/success-plans)
+- [Customer reviews](/help/success/customer-reviews)
+- [Triage](/help/accounts/triage)
+- [Trace AI](/help/trace-ai/trace-ai)

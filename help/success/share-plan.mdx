@@ -1,0 +1,134 @@
+---
+title: "Share a plan with your customer"
+sidebarTitle: "Share a plan"
+description: "Send your customer a live link to their plan. Choose who can open it, what they can do, and when they get reminders."
+keywords: ["share plan with customer", "customer portal", "customer room", "plan link", "passcode", "named viewers", "plan reminders", "customer upload files", "stop sharing"]
+---
+
+{/* docs-meta: routes=[/plans/[planId], /p/[token], /settings?section=customer-portal]; sources=[src/components/plans/room/share-dialog.tsx, src/components/plans/client-access-control.tsx, src/lib/plans/share-projection.ts, src/lib/plans/share-actions.ts, src/lib/plans/share.ts, src/lib/plans/reminders.ts, src/lib/plans/reminder-settings.ts, src/lib/plans/files/customer-gate.ts, src/components/settings/customer-portal/AccessTab.tsx] reviewed=2026-12 */}
+
+Share a plan to give your customer one page with their goals, next steps, files and contacts. It opens from a link, needs no account, and always shows the latest version.
+
+## Share a plan
+
+<Steps>
+  <Step title="Check what they'll see">
+    Open the plan and choose **Preview as customer**. Set anything private to **Internal** first.
+  </Step>
+  <Step title="Turn on the link">
+    Choose **Share**, then **Share with customer**. GainTrace copies the link.
+  </Step>
+  <Step title="Decide who can open it">
+    In the same window, add a passcode or turn on **Named viewers** if you need them. See [Control who can open it](#control-who-can-open-it).
+  </Step>
+  <Step title="Send the link">
+    Paste it into an email or chat. GainTrace doesn't send it for you.
+  </Step>
+</Steps>
+
+## What your customer sees
+
+| They see | They don't see |
+| --- | --- |
+| Shared steps, and the titles of **Name only** steps | Internal steps, and phases behind a gate |
+| Objectives and why they matter | Objectives that track the health score |
+| Recent wins and milestones | Risks and notes you log |
+| Names and job titles of people on the plan | Their role, such as Champion, and how engaged they are. Detractors aren't listed. |
+| Shared files, links and answers | Internal files |
+| The title, time and attendees of synced meetings | Meeting notes |
+| Your CSM's name, title, email and booking link | ARR, health score, churn risk and signals |
+
+The renewal date is hidden unless an admin turns on **Show the renewal date to customers** in **Settings > Customer portal > Access**. That setting covers the plan only. A [review](/help/success/customer-reviews) shows the renewal date unless you hide its Summary slide.
+
+<Note>
+  Wins and milestones you log are shown to the customer. To record something only for your team, log it as a note or a risk. Reaching an objective also adds a win that names it, so don't give a health score objective a title you wouldn't want the customer to read.
+</Note>
+
+## Control who can open it
+
+A plan link doesn't expire. New plans start with **Named viewers** on, unless an admin changed the default. Plans generated from customer data or drafted by Trace AI start with it off, so anyone with the link can open them. You can use either or both of these:
+
+| Option | How it works |
+| --- | --- |
+| **Passcode** | People enter a code you choose, from 8 to 128 characters. Changing it asks everyone again. |
+| **Named viewers** | People enter their email and a 6-digit code sent to it. You then see who opened the plan. |
+
+Both also apply to review links from the same plan.
+
+<Warning>
+  Named viewers tells you who opened the plan. It doesn't limit who can. Anyone with the link who can receive a code at their email can get in. To keep others out, use a passcode.
+</Warning>
+
+Admins can change the defaults for new plans in **Settings > Customer portal > Access**.
+
+## What your customer can do
+
+| Action | What it needs |
+| --- | --- |
+| Read, save as PDF, book a call or email the CSM | Nothing extra |
+| Mark their own steps done | **Customer can tick** turned on |
+| Comment on a shared step | **Named viewers** |
+| Type in a number for an objective | **Named viewers**, and **Customer can report** on that objective |
+| Upload files | **Named viewers**, and **Customer file uploads** allowed in **Settings > Customer portal > Access** |
+| Ask to start a project | **Named viewers**, once every step they can see is done |
+
+The plan's owner is told in GainTrace when a customer marks a step done or reports a number.
+
+## Reminders
+
+GainTrace emails people on the customer's side about their own steps. Reminders are on by default, and only go out once:
+
+- the plan is shared, and
+- the step is assigned to a person with an email address.
+
+By default, a person gets a reminder 2 days before a step is due, then every 7 days while it's overdue. After 3 overdue reminders they stop, and the plan's owner gets a task to follow up. Reminders go out on working days at 9:00 UTC, with at most one a day for each person on a plan. People are also emailed when you assign them a step, between 8:00 and 18:00 on working days.
+
+- To change one plan, go to **Internal > Access > Reminders**. You can choose the time zone here too.
+- To change all plans, an admin goes to **Settings > Customer portal > Reminders**.
+
+Customers can choose weekly reminders, or turn them off for that plan. You can't turn them back on for them.
+
+Reminders also count toward the **Weekly email cap**, which is 2 automated emails per person unless you change it.
+
+To send them from your company's address, see [Send email from your own domain](/help/admin/email-domain).
+
+## See who opened it
+
+The Plans page shows when each shared plan was last opened. Visits from your own team don't count. The owner is notified the first time it's opened, and again if the customer comes back after 14 quiet days.
+
+## Stop sharing
+
+Choose **Shared**, then **Stop sharing**. The plan's link stops working right away. Review links keep working. To stop one, open the review and choose **Link live**, then **Disable link**.
+
+<Warning>
+  You can't bring an old link back. If you share the plan again, GainTrace makes a new link, and you'll need to send it to everyone.
+</Warning>
+
+## Use your brand
+
+Set your logo and colors in **Settings > Customer portal > Branding**. To use your own web address or hide "Powered by GainTrace", you need the White-label portals and surveys add-on. See [Custom domain](/help/surveys/custom-domain).
+
+## Troubleshooting
+
+**The customer sees "This link isn't open".** Sharing was stopped, or the plan was removed. Share it again and send the new link.
+
+**The passcode is refused.** After 10 wrong tries in 15 minutes, the link refuses every passcode. Wait 15 minutes, then try again.
+
+**The email code doesn't work.** Codes last 10 minutes. Ask for a new one.
+
+**Reminders aren't going out.** Check that the plan is shared, that the step is assigned to a person with an email address, and that they haven't turned reminders off.
+
+## FAQ
+
+**Does my customer need a GainTrace account?** No. They only need the link, plus a passcode or email code if you turned one on.
+
+**Can the plan show up in search engines?** Shared pages ask search engines not to list them.
+
+**Can I share a review separately?** Yes. Each review has its own link. See [Customer reviews](/help/success/customer-reviews).
+
+## Related
+
+- [Plans](/help/success/success-plans)
+- [Customer reviews](/help/success/customer-reviews)
+- [Send email from your own domain](/help/admin/email-domain)
+- [Custom domain](/help/surveys/custom-domain)

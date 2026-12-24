@@ -1,0 +1,156 @@
+---
+title: "Send email from your own domain"
+sidebarTitle: "Email domain"
+description: "Send survey, plan and flow emails from your company's domain instead of GainTrace's. Add the DNS records, verify, and choose what uses it."
+keywords: ["send email from own domain", "white-label email", "custom email domain", "sending domain", "DKIM", "SPF", "DMARC", "From address", "email whitelabel", "noreply@alerts.gaintrace.com"]
+---
+
+{/* docs-meta: routes=[/settings?section=email-sending, /settings?section=email-identity]; sources=[src/components/settings/EmailSendingSection.tsx, src/lib/email/sending-domain.ts, src/lib/email/domain-usage.ts, src/lib/email/outbound-service.ts, src/lib/email/deliverability.ts, src/lib/flows/engine-internal.ts, src/components/flows/EmailStepFields.tsx, src/lib/plans/deliveries.ts] reviewed=2026-12 */}
+
+Connect your own domain so your customers see emails from your company, such as `hello@mail.acme.com`, instead of GainTrace's address. It covers the emails GainTrace sends for you: surveys, plans and reviews, flows, and emails your team approves.
+
+Sending from your own domain is included in every paid plan, with no add-on. On Free, emails go from `noreply@alerts.gaintrace.com`.
+
+## What you'll need
+
+- An **owner** or **admin** role in GainTrace. Other members can see the settings but not change them.
+- Access to your domain's DNS settings, or someone who has it. That's usually where you bought the domain, or a service such as Cloudflare.
+- An inbox that receives mail at the address you'll send from. Some emails have no separate reply address, so replies go there. See [Where replies go](#where-replies-go).
+
+## Choose which domain to use
+
+You can connect one domain per workspace, either your main domain or a subdomain.
+
+| Use | Example | Good for |
+| --- | --- | --- |
+| A subdomain | `mail.acme.com` | Most teams. It keeps these emails' reputation apart from your team's everyday mail. |
+| Your main domain | `acme.com` | Emails that should come from a teammate's real address, such as `priya@acme.com`. |
+
+GainTrace uses a teammate's own address only when it's on exactly the domain you connected. If you connect `mail.acme.com`, an email in Priya's name goes from your default address, not from `priya@acme.com`.
+
+## Connect your domain
+
+<Steps>
+  <Step title="Pick a sending region">
+    Go to **Settings > Email sending**. Under **Sending region**, choose **United States** or **Europe**, whichever is nearer your customers. To change it later, you have to remove the domain and connect it again.
+  </Step>
+  <Step title="Enter your domain">
+    Type it under **Domain** and choose **Connect domain**.
+  </Step>
+  <Step title="Add the DNS records">
+    GainTrace shows a table of records, each with a copy button. Add every one where you manage DNS, exactly as shown. Don't change or remove records you already have, including your main SPF record. You have 14 days.
+  </Step>
+  <Step title="Wait for Verified">
+    GainTrace checks for the records on its own, and the page updates itself. DNS changes usually show up within minutes, and sometimes take a few hours. To check sooner, choose **Check DNS now**.
+  </Step>
+  <Step title="Send yourself a test">
+    When the badge says **Verified**, choose **Send a test to yourself**. It goes to the email you sign in with.
+  </Step>
+</Steps>
+
+### What the records do
+
+| Record | What it's for |
+| --- | --- |
+| DKIM (TXT) | Signs each email, so inboxes can tell it really came from you. |
+| SPF (TXT) | Allows GainTrace's email service to send for this domain. |
+| MX | Receives bounce notices. It doesn't receive your customers' replies. |
+
+GainTrace also recommends a **DMARC** record if you don't have one, because Gmail and Yahoo expect it. It isn't needed to verify. If you already have one, keep yours.
+
+## Choose which emails use it
+
+Under **Send from {your domain}**, each kind of email has its own switch and its own address. For a newly connected domain, all three are on.
+
+| Email | What it covers |
+| --- | --- |
+| **Surveys** | Invitations, reminders, and replies to feedback |
+| **Plans and reviews** | Plan reminders, review emails, and access codes for shared pages |
+| **Emails your team sends** | Emails you write with Trace AI and send, when your own mailbox isn't connected |
+
+To give one kind its own address, such as `surveys@` or `success@`, choose **Change** next to it. Anything without its own address uses your **Default address**, which starts as `hello@`. If you turn a switch off, that kind goes from GainTrace's address.
+
+**Flows** are different. You choose the sender on each email step, under **Send from**: GainTrace's address, your domain, or the Company owner's mailbox. New steps start on GainTrace's address, so change it if you want your domain. To use the owner's mailbox, the owner must connect Gmail or Outlook and allow it in **Settings > Email & calendar**. Until then, the email comes from your domain or GainTrace's address.
+
+To set the **Sender name** and **Logo** your customers see, go to **Settings > Email identity**.
+
+### Emails that always come from GainTrace
+
+Emails to your own team always use GainTrace's address: sign-in codes, invitations, billing, digests and alerts. So do test surveys and test reminders, and payment-recovery emails to your customers.
+
+## Where replies go
+
+| Email | A customer's reply goes to |
+| --- | --- |
+| Flows | The **Reply-to** set on the flow. Otherwise your choice under **Replies** in **Email sending**: each Company's owner, or one address. |
+| Surveys sent as **The Company's CSM** | That CSM |
+| Surveys sent as **Your workspace** | The address it was sent from |
+| Plan reminders | The plan's owner, when **Reply-to goes to the plan owner** is on |
+| Review emails and access codes | The address it was sent from |
+
+<Warning>
+  Connecting your domain lets GainTrace send from it. It doesn't create an inbox. If `hello@mail.acme.com` can't receive mail, replies to it bounce, so set up that inbox or forward it before you start sending.
+</Warning>
+
+## If your domain stops working
+
+If someone removes a DNS record, the badge changes to **Records missing**. Emails keep going from your domain for up to 72 hours while GainTrace rechecks. Owners and admins are told in the app, and by email if the domain stops working.
+
+After that, your choice under **If this domain stops working** applies:
+
+- **Send from GainTrace's address** (the default). Emails still go out on time, from a different address.
+- **Hold emails until it works.** Automatic flow emails try again about every hour. After 7 days they aren't sent, and you need to run the flow again. Emails waiting for approval stay in Triage, so approve them again once the domain works. Replies to survey feedback are held too, so send them again. Survey invitations, plan emails and team emails still go out from GainTrace's address.
+
+To fix it, add the missing records again and choose **Check DNS now**.
+
+## Protect your reputation
+
+Inboxes such as Gmail judge a new domain by how people react to its first emails. Start with customers who know you, and build up over a few weeks.
+
+GainTrace helps in three ways:
+
+- **Weekly email cap.** Each person gets at most 2 automated emails from you in any 7 days. A flow, survey or review email over the cap isn't sent later. Emails a person sends or approves can go over it. Change the cap under **Settings > Customer portal > Reminders**.
+- **Suppressed addresses.** People who unsubscribe or report spam, and addresses that bounce for good, get no more email. The list is in **Settings > Email identity**. You can clear a bounce, but not an unsubscribe or a spam report.
+- **Automatic pause.** If too many flow emails bounce or are reported as spam, GainTrace pauses flow emails. An admin can resume them after fixing the cause. Do it within 7 days, or the waiting emails aren't sent. They then go out gradually.
+
+## Email domain or custom domain?
+
+These are two separate settings, and you can use either one alone.
+
+| | Email domain | Custom domain for portals and surveys |
+| --- | --- | --- |
+| What changes | The address your emails come **from** | The web address of **links**: shared plans, surveys and unsubscribe pages |
+| Where | **Settings > Email sending** | **Settings > Customer portal > Domain** |
+| Included in | Every paid plan | The White-label portals and surveys add-on |
+
+Hiding "Powered by GainTrace" also needs the add-on. See [Custom domain](/help/surveys/custom-domain).
+
+## Troubleshooting
+
+**The records won't verify.** Check these first:
+- GoDaddy, Namecheap and Squarespace add your domain to the name for you. Enter only the name GainTrace shows, or you'll end up with it twice.
+- On Cloudflare, set each record to **DNS only**, with the proxy off.
+- Compare each value with the one GainTrace shows. The table points out a wrong value or a doubled name.
+
+**It says "Records not found".** GainTrace checks often for the first 3 days, then once a day. Fix the records and choose **Check DNS now** to start frequent checks again.
+
+**It says "Not verified in time".** The records weren't found within 14 days. Connect the domain again. You'll get new records, so replace the old ones.
+
+**It says the domain is in use elsewhere.** Add the TXT record shown to prove you own it, then choose **Check and connect**. If another workspace is already sending from the domain, contact support@gaintrace.com.
+
+**Emails still come from GainTrace.** Check that the domain says **Verified** and that the switch for that kind of email is on. For a flow, check **Send from** on the email step.
+
+## FAQ
+
+**Does this change my team's normal email?** No. Your existing mailboxes and DNS records keep working as they are.
+
+**What happens if I move to Free?** Your domain stays saved, but emails go from GainTrace's address. They use your domain again when you're back on a paid plan.
+
+**Can I use more than one domain?** Not in the same workspace. To switch, choose **Remove domain** and connect the new one. Emails go from GainTrace's address until it's verified.
+
+## Related
+
+- [Custom domain for portals and surveys](/help/surveys/custom-domain)
+- [Send surveys](/help/surveys/deliver)
+- [Flows](/help/automation/flows)
+- [Billing and plans](/help/admin/billing)

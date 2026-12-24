@@ -15,7 +15,7 @@ You connect Intercom with an access token that you create in Intercom's Develope
 
 The connection is read-only. GainTrace reads from Intercom and never writes to it, so nothing you do in GainTrace changes your Intercom data.
 
-After you connect, a sync runs automatically about every 5 minutes. The first syncs backfill your history in batches, so a large workspace fills in over a series of runs rather than all at once.
+After you connect, choose what to sync: set [filters](/help/integrations/ingestion-filters) or choose **Sync everything**. Nothing imports until you do. Syncs then run automatically. The first ones backfill your history in batches, so a large workspace fills in over a series of runs rather than all at once.
 
 <Note>
 Connecting Intercom with OAuth is temporarily limited to approved accounts, so the connect dialog asks for an access token. The token connection runs the same sync and brings in the same data.

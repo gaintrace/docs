@@ -61,6 +61,7 @@
             "pages": [
               "help/records/companies",
               "help/records/people",
+              "help/records/left-out",
               "help/records/revenue",
               "help/records/data-model"
             ]
@@ -90,6 +91,9 @@
             "group": "Customer success",
             "pages": [
               "help/success/success-plans",
+              "help/success/share-plan",
+              "help/success/customer-reviews",
+              "help/success/trace-ai-plans",
               "help/success/champion-tracking"
             ]
           },
@@ -136,6 +140,7 @@
                   "help/integrations/slack",
                   "help/integrations/posthog",
                   "help/integrations/mixpanel",
+                  "help/integrations/logrocket",
                   "help/integrations/gong"
                 ]
               }
@@ -154,6 +159,7 @@
               "help/admin/members",
               "help/admin/teams",
               "help/admin/billing",
+              "help/admin/email-domain",
               "help/admin/governance",
               "help/admin/data-residency"
             ]

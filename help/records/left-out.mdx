@@ -1,0 +1,88 @@
+---
+title: "Delete and restore companies and people"
+sidebarTitle: "Left out"
+description: "Delete a Company or Person for good, keep syncs from bringing them back, restore one, and see what your plan limit is holding."
+keywords: ["delete company", "delete person", "restore deleted company", "deleted records come back", "Left out", "held by plan limit", "GDPR delete", "remove test accounts"]
+---
+
+{/* docs-meta: routes=[/left-out, /companies, /companies/[id]]; sources=[src/lib/accounts/delete-companies.ts, src/lib/identity/deleted-people.ts, src/lib/identity/company-persons.ts, src/lib/left-out/list.ts, src/lib/left-out/restore.ts, src/lib/left-out/held.ts, src/lib/sync/plan-holds.ts, src/lib/ai/tools.ts, src/lib/api/contacts.ts] reviewed=2026-12 */}
+
+When you delete a Company or a Person in GainTrace, they stay deleted. Your CRM and other connected tools can keep sending them, and GainTrace leaves them out. The **Left out** page shows who was deleted and lets you bring them back.
+
+Owners and admins can delete and restore. Deleting never changes anything in your CRM or other tools.
+
+## Delete companies
+
+- **One Company:** open it, open the menu at the top right, and choose **Delete company**.
+- **Several:** on **Companies**, select up to 100, then choose **Delete**. Type the number shown to confirm.
+
+Before you confirm, GainTrace shows how many people, conversations and plans go with them.
+
+| What happens | What it applies to |
+| --- | --- |
+| Deleted | The Company, its people, conversations, notes, plans, signals, revenue and Triage items |
+| Kept, but no longer linked to it | Survey responses, synced emails and meetings, product events |
+| Not changed | Any child companies, and everything in your connected tools |
+
+<Warning>
+  Notes, plans and other work that exists only in GainTrace can't be recovered after you delete a Company. Restoring brings back only what your connected tools still send.
+</Warning>
+
+## Delete a person
+
+There's no delete button on a Person yet. You can:
+
+- **Ask Trace AI**, for example "Delete Dana Ruiz at Acme", then confirm.
+- **Use the API**, with `DELETE /people/{id}`. See the [API reference](/authentication).
+- **Delete their Company**, which removes everyone at it. This doesn't make their survey answers anonymous, so for an erasure request, delete the person first.
+
+This removes them from that Company. If they aren't at any other Company, they're deleted completely. When you delete a person this way, their answers to your surveys are made anonymous: names, emails and written answers are removed, and scores are kept.
+
+## Restore someone
+
+<Steps>
+  <Step title="Open Left out">
+    Go to **Records > Left out**. On the **Deleted** tab, switch between **Companies** and **People**.
+  </Step>
+  <Step title="Choose Restore">
+    Choose **Restore** on the row. You have a moment to **Undo**.
+  </Step>
+  <Step title="Wait for the next sync">
+    GainTrace asks the tool they came from to send them again. They're back after its next sync.
+  </Step>
+</Steps>
+
+If a restore doesn't finish, the row tells you why:
+
+| The row says | What it means |
+| --- | --- |
+| **Not in {source}** | That tool no longer has the record. Add it back there, then ask again. |
+| **{source} isn't connected** | Reconnect the tool first. |
+| **{source} is paused** | Resume its sync, or finish choosing what to sync. |
+| **Added by hand** | No tool can send it, so it can't be restored. |
+
+GainTrace doesn't keep the names of deleted people. It looks them up live in HubSpot or Intercom when you open the page. For other tools, the row says **Name hidden**.
+
+### Delete a person permanently
+
+On the **People** list, **Delete permanently** removes the option to restore someone. They stay out of every sync. Use this when someone asks you to erase their data. In the API, add `?erase=true`.
+
+## Records held by your plan limit
+
+When your workspace is full, new companies and people from your tools wait instead of coming in. Everything you already have keeps syncing. The **Held by plan limit** tab lists who's waiting and since when.
+
+You can't let in one record at a time. To make room, upgrade your plan or delete companies you don't need. Waiting records come in on the next sync once there's room. For PostHog, Gong, Intercom, Close and Pipedrive, they come in after you upgrade, delete companies, or change that tool's filters.
+
+## FAQ
+
+**Why did a company disappear if nobody deleted it?** It may have stopped matching your filters on a connection set to remove records. Those don't appear in Left out. Check the **Filters** tab of the connection. See [Ingestion filters](/help/integrations/ingestion-filters#when-a-record-stops-matching).
+
+**Can I add a deleted company back by hand?** Restore it instead. Adding it by hand creates it, but your tools' data for it stays blocked until you restore it.
+
+**Can someone delete a lot of people by mistake with the API?** If one API key deletes more than 25 people in an hour, owners and admins get an alert in the app and by email.
+
+## Related
+
+- [Companies](/help/records/companies) and [People](/help/records/people)
+- [Ingestion filters](/help/integrations/ingestion-filters)
+- [Billing and plans](/help/admin/billing)

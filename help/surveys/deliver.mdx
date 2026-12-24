@@ -5,7 +5,7 @@ description: "Send email invitations or hold them for approval, set send windows
 keywords: ["survey invitations", "invitation review", "survey approval", "survey reminders", "send window", "personal survey link", "short survey link", "survey cooldown", "recurring survey", "survey test email"]
 ---
 
-{/* docs-meta: sources=[src/components/surveys/survey-detail.tsx, src/components/surveys/survey-builder.tsx, src/components/surveys/survey-schedule-setup.tsx, src/components/surveys/survey-sending-dialog.tsx, src/lib/surveys/invite-review-setting.ts, src/lib/flows/engine-internal.ts, src/components/surveys/survey-segment-invite.tsx, src/components/triage/survey-invitation-thread-view.tsx, src/components/flows/SendSurveyFields.tsx, src/components/people/person-feedback-tab.tsx, src/lib/surveys/commands.ts, src/lib/surveys/invite-review.ts, src/lib/surveys/invite-review-setting.ts, src/lib/surveys/sending-actions.ts, src/lib/surveys/invite-approvals.ts, src/lib/surveys/invite-retry-policy.ts, src/lib/surveys/send.ts, src/lib/surveys/send-window.ts, src/lib/surveys/delivery-jobs.ts, src/lib/surveys/fatigue.ts, src/lib/surveys/automation-actions.ts, src/lib/surveys/response-effects.ts, src/lib/surveys/invite-email.tsx, src/lib/surveys/token.ts, src/lib/surveys/short-links.ts, src/lib/surveys/short-link-code.ts, src/lib/surveys/channels.ts, src/lib/surveys/company-limit.ts, src/app/s/short-link-page.tsx, src/lib/flows/resolution/entity-models.ts, src/app/survey/[id]/survey-client.tsx, src/app/api/survey/[id]/respond/route.ts] reviewed=2026-10 */}
+{/* docs-meta: sources=[src/components/surveys/survey-detail.tsx, src/components/surveys/survey-builder.tsx, src/components/surveys/survey-schedule-setup.tsx, src/components/surveys/survey-sending-dialog.tsx, src/lib/surveys/invite-review-setting.ts, src/lib/flows/engine-internal.ts, src/components/surveys/survey-segment-invite.tsx, src/components/triage/survey-invitation-thread-view.tsx, src/components/flows/SendSurveyFields.tsx, src/components/people/person-feedback-tab.tsx, src/lib/surveys/commands.ts, src/lib/surveys/invite-review.ts, src/lib/surveys/invite-review-setting.ts, src/lib/surveys/sending-actions.ts, src/lib/surveys/invite-approvals.ts, src/lib/surveys/invite-retry-policy.ts, src/lib/surveys/send.ts, src/lib/surveys/send-window.ts, src/lib/surveys/delivery-jobs.ts, src/lib/surveys/fatigue.ts, src/lib/surveys/automation-actions.ts, src/lib/surveys/response-effects.ts, src/lib/surveys/invite-email.tsx, src/lib/surveys/token.ts, src/lib/surveys/short-links.ts, src/lib/surveys/short-link-code.ts, src/lib/surveys/channels.ts, src/lib/surveys/company-limit.ts, src/app/s/short-link-page.tsx, src/lib/flows/resolution/entity-models.ts, src/app/survey/[id]/survey-client.tsx, src/app/api/survey/[id]/respond/route.ts] reviewed=2026-12 */}
 
 Open a survey and choose the **Distribute** tab. It has two channels: **Email** and **In-app**. A survey must be **Active** before it collects anything. For the in-app channel, see [In-app surveys](/help/surveys/in-app).
 
@@ -83,6 +83,15 @@ Each invitation links to a short personal address that looks like `https://app.g
 
 The link is personal and stays valid for 30 days from approval. A response through it is attributed to that person and their Company without asking them to type anything. This works for anonymous surveys too, which then store no identity with the response. Invitations follow your email governance: suppression lists, sending limits and the unsubscribe footer all apply.
 
+### Who the invitation comes from
+
+Choose this for each survey. Open it, go to **Distribute > Email**, and look for **Send invitations as**:
+
+- **Your workspace.** The invitation comes from your workspace's sending address.
+- **The Company's CSM.** The invitation comes from the CSM's connected Gmail or Outlook, if they allow it in **Settings > Email & calendar**. Otherwise it comes from your sending address in their name. Replies go to them.
+
+To use your company's domain instead of GainTrace's, see [Send email from your own domain](/help/admin/email-domain). The sender name and logo come from **Settings > Email identity**, if you've set them there, and otherwise from your brand kit.
+
 ### Cooldowns and frequency
 
 Two rules stop people from being over-surveyed:
@@ -102,7 +111,7 @@ Each attempt checks the person again: the survey must still be active, the perso
 
 ### Send a test to yourself
 
-On the **Email** channel, choose **Send a test to me**. GainTrace emails the real invitation to your own address with "[Test]" in the subject. You can send a test from a draft survey. The page shows a test notice and nothing you answer is saved. Tests skip cooldowns and sending limits, and the test link works for 7 days. The link opens only while the survey is Active, so activate the survey first, or use the designer's live preview to check a draft.
+On the **Email** channel, choose **Send a test to me**. GainTrace emails the real invitation to your own address with "[Test]" in the subject. You can send a test from a draft survey. The page shows a test notice and nothing you answer is saved. Tests always come from GainTrace's address, even if you send from your own domain. They skip cooldowns and sending limits, and the test link works for 7 days. The link opens only while the survey is Active, so activate the survey first, or use the designer's live preview to check a draft.
 
 ## Send window
 

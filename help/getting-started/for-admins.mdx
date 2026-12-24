@@ -86,8 +86,8 @@ Deep dive: [Members, roles, and teams](/help/admin/members).
   <Step title="Connect billing and product analytics">
     Stripe or Paddle brings real revenue and billing-risk coverage. PostHog, Mixpanel, Segment, or another analytics tool brings the product usage events that stages 8, 10, and 11 depend on. Support and conversation tools like Intercom and Gong add sentiment and meeting context.
   </Step>
-  <Step title="Let the first sync run">
-    Syncs run in the background. Before the first big backfill finishes, jump ahead to stage 4 and set Company-condition filters on each connection - they work immediately and apply from the next sync. Manage any connection later from **Data > Sources**.
+  <Step title="Choose what to sync">
+    Nothing imports until you choose what to sync. For each connection, set filters first (stage 4) or choose **Sync everything**. Syncs then run in the background. Manage any connection later from **Data > Sources**.
   </Step>
 </Steps>
 
@@ -105,16 +105,18 @@ Deep dive: [Integrations](/help/integrations/integrations), plus per-tool guides
 
 ## 4. Filter what syncs in
 
-**Why now:** filters apply from the next sync and never delete existing records, so the best moment to set them is before the big backfill fills your workspace with prospects, test records, and dead deals.
+**Why now:** a new connection waits for you to choose what to sync. Setting filters first keeps prospects, test records, and dead deals out from the start.
 
-On each connection's settings page (open **Data > Sources**, click **Manage**), scroll to **Ingestion filters**:
+Open **Data > Sources**, choose the connection, and go to its **Filters** tab:
 
-- **Company conditions** work immediately and evaluate the unified Company profile across all connectors - the one-click example seeds the most common rule, only sync paying customers.
-- **Stream filters** target a source's raw fields and unlock once the connection's streams are discovered - run a sync or open **Sync coverage** on the connection, no full sync required. A never-synced stream can load a live sample of 5 records (not ingested) so you can filter it before the first sync.
+- **Companies** conditions check what GainTrace knows about the Company from all your tools. Start with a suggestion such as **MRR > 0**. If MRR comes from another tool, such as Stripe, sync that tool first. Until then, no Company matches.
+- Conditions on the tool's own objects use its own field names. Choose **Fetch sample** to load the fields from five records, without importing them.
+
+Then choose **Save and start sync**.
 
 Filters fail open: a rule that cannot be evaluated keeps records rather than dropping them.
 
-**If you skip it:** everything in the source syncs. Health scores, signals, and the churn read then average in Companies that were never customers. You can add filters later, but already-synced records stay until you remove them yourself.
+**If you skip it:** everything in the source syncs. Health scores, signals, and the churn read then average in Companies that were never customers. You can add filters later. Companies that no longer match, and people for some tools, are then listed on the connection page, and you choose whether to keep or remove them.
 
 Deep dive: [Ingestion filters](/help/integrations/ingestion-filters).
 
@@ -321,6 +323,8 @@ These surfaces are real configuration but not part of the day-one path. Set them
 
 - **General** (**Settings > General**): workspace name and basics.
 - **Email & Calendar** (**Settings > Email & Calendar**): connect your mailbox so customer email and meeting activity enrich engagement.
+- **Email sending** (**Settings > Email sending**): send survey, plan and flow emails from your own domain, included in every paid plan; see [Send email from your own domain](/help/admin/email-domain).
+- **Email identity** (**Settings > Email identity**): the sender name and logo on those emails.
 - **Notifications** (**Settings > Notifications**): choose what GainTrace tells each person, and where.
 - **Outcome KPI** (**Settings > Outcome KPI**): track your customers' own result metric against per-Company targets, using metrics from your data model.
 - **Teams** (**Settings > Teams**): grouping members into teams for routing and reporting; see [Teams](/help/admin/teams) for current availability.

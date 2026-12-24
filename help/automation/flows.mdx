@@ -66,11 +66,17 @@ A flow has exactly one trigger. These are the trigger types you can pick:
 
 ### Email send modes
 
-Every **Send Transactional Email** step has a send mode:
+Every **Send Transactional Email** step has a **Delivery** setting:
 
 - **Draft for approval** (default): the flow drafts the email and queues it in **Triage**. Approving it there sends it; nothing reaches the customer without a decision.
-- **Draft to CSM**: the draft goes to the Company owner to send themselves. The flow never emails the customer directly.
-- **Auto-send**: sends without approval. Auto-send needs enablement; a flow containing an auto-send email step cannot be activated. Switch the step to one of the draft modes to activate the flow.
+- **Send draft to the CSM**: the draft goes to the Company owner to send themselves. The flow never emails the customer directly.
+- **Send automatically**: sends without approval. This isn't generally available yet, and a flow with a step set to it can't be activated. Choose one of the other two to activate the flow. If you choose **Run** on a flow set to this, it emails the customer straight away, without review.
+
+### Who the email comes from
+
+Each email step has a **Sender name** and a **Send from** setting: GainTrace's address, your own domain, or the Company owner's mailbox. New steps use GainTrace's address. For the owner's mailbox, the owner must connect Gmail or Outlook and allow it in **Settings > Email & calendar**. To use your own domain, connect it first. It's included in every paid plan. See [Send email from your own domain](/help/admin/email-domain).
+
+Replies go to the flow's **Reply-to**. If you leave it empty, they follow **Replies** in **Settings > Email sending**.
 
 ## Personalize with merge fields
 

@@ -1,155 +1,106 @@
 ---
-title: "Filter which records sync into GainTrace"
+title: "Choose what syncs into GainTrace"
 sidebarTitle: "Ingestion filters"
-description: "Use ingestion filters to control which records a connected source syncs into GainTrace. Set per-connection conditions, skip non-customers, and keep your workspace clean."
-keywords: ["ingestion filters", "filter sync", "GainTrace filters", "sync filters", "exclude records", "CRM filter", "only sync customers"]
+description: "Decide what a connected tool brings in: pick before the first sync, set conditions, and choose what happens when a record stops matching."
+keywords: ["ingestion filters", "filter sync", "only sync customers", "exclude prospects", "sync filters", "CRM filter", "first sync", "remove records that no longer match", "too many companies"]
 ---
 
-{/* docs-meta: routes=[/integrations/[connectionId]]; components=IngestionFiltersSection.tsx, SyncDirectionSection.tsx; verified 2026-08 */}
+{/* docs-meta: routes=[/integrations/[connectionId]?tab=filters]; sources=[src/lib/sync/sync-scope.ts, src/lib/sync/ingest-filter.ts, src/lib/sync/ingest-filter-gate.ts, src/lib/sync/reconcile.ts, src/lib/sync/plan-holds.ts, src/lib/crm/mapping-actions.ts, src/components/integrations/SyncScopePanel.tsx, src/components/integrations/IngestionFiltersSection.tsx, src/components/integrations/UnmatchedRecordsPanel.tsx] reviewed=2026-12 */}
 
-Ingestion filters control which records a connected source syncs into GainTrace. CRMs often contain Companies that are not current customers; filters let you keep prospects, test records, and dead deals out of your workspace so health scores and signals reflect real customers only.
+Your CRM probably holds prospects, partners and test records as well as customers. Ingestion filters let you bring in only the companies and people you work with, so health scores, signals and your plan limits reflect real customers.
 
-## How ingestion filters work
+Each connected tool has its own filters. Owners and admins can change them, and other members can see them. Filters are included in every plan.
 
-Filters are set per connection. Each connection has its own filters, and they apply to every sync GainTrace runs for that connection, scheduled or manual. Webhook-delivered CRM changes are picked up by the next sync, so they pass through the same filters.
+## Choose before the first sync
 
-During a sync, GainTrace checks each incoming record against your filters. Records that match sync normally. Records that do not match are skipped: counted, never stored as records.
+When you connect a tool, nothing is imported until you choose. Open the connection and pick one:
 
-There are two kinds of filters, and you can combine them:
+- **Only what matches.** Choose **Set filters**, add your conditions, then **Save and start sync**.
+- **Everything.** Choose **Sync everything**.
 
-| Filter type | What it checks | When it is available |
-|---|---|---|
-| **Company conditions** | The unified Company profile in GainTrace, which combines data from all your connectors | Immediately, on any connection that shows the **Ingestion filters** section |
-| **Stream filters** | The raw fields of each record exactly as the source sends them, one filter per stream | After the connection's first sync, once its real fields have been discovered |
+Where the tool can report its size, GainTrace shows how many companies and people it holds and whether they fit your plan. If they don't fit, you can import up to your plan's limit, import everything with [pay-as-you-go](/help/admin/billing#pay-as-you-go), or upgrade. Records over the limit wait in [Left out](/help/records/left-out#records-held-by-your-plan-limit).
 
-Company conditions are cross-connector: a condition like MRR above $0 passes for a HubSpot Company even when the MRR came from Stripe, because both sources contribute to the same unified Company profile.
+## The two kinds of condition
 
-Stream filters are source-native: they see the record's own field names, so a HubSpot deal filter uses HubSpot property names, not GainTrace field names.
+| Condition | What it checks | Example |
+| --- | --- | --- |
+| **Companies** | What GainTrace knows about the Company, from all your tools | MRR is above 0, even when MRR comes from Stripe and the Company from HubSpot |
+| **An object from this tool**, such as deals or sessions | That record's own fields, named the way the tool names them | HubSpot deals where `dealstage` is `closedwon` |
 
-## Build conditions
+You can combine both. When a Company doesn't match, its people, deals and activity are skipped too. To change that, turn off **Also skip their people, deals and activity**.
 
-A filter is a list of conditions. The first condition reads **Where**; each additional condition joins with **and** or **or**, and you can click the connector word to switch between them.
+## Set filters
 
-Company conditions can target these unified profile fields, plus any custom field you type in:
+<Steps>
+  <Step title="Open the connection">
+    Go to **Data > Sources**, choose the connection, and open its **Filters** tab. In Segment it's called **Events**, and in Jira and Linear, **Scope**.
+  </Step>
+  <Step title="Add a condition on companies">
+    Open the **Companies** row. Start with a suggestion such as **MRR > 0**, or choose **Add condition** and pick a field, a rule and a value. If the value comes from another tool, such as MRR from Stripe, sync that tool first. Until then, no Company matches.
+  </Step>
+  <Step title="Add a condition on another object, if you need one">
+    Open its row and choose **Add condition**. If its fields aren't listed yet, choose **Fetch sample**. GainTrace reads five records to learn the field names, and doesn't import them.
+  </Step>
+  <Step title="Check, then save">
+    The row shows how many recent records match. When it looks right, choose **Save filters**. Nothing changes until you save.
+  </Step>
+</Steps>
 
-| Field | Type |
-|---|---|
-| MRR, ARR | Currency |
-| Health score, Employees | Number |
-| Churn probability | Percent |
-| Health status | Option (Healthy, At risk, Churning, Unknown) |
-| Plan, Company name, Domain, Industry, Segment, Region, Location | Text |
-| Owner email | Email |
-| Contract start, Renewal date | Date |
-| Last activity | Date and time |
+After you save, GainTrace reads the tool again from the start. Records that now match come in, and records that no longer match are listed for you.
 
-Stream filter fields come from the connection's discovered schema, so you pick from the fields your source actually sends.
+### Rules you can use
 
-The operators offered depend on the field's type:
-
-| Field type | Operators |
-|---|---|
+| Field type | Rules |
+| --- | --- |
 | Text, email | contains, does not contain, is, is not, starts with, ends with, is empty, is not empty |
 | Number, currency, percent | `=`, `≠`, `>`, `<`, `≥`, `≤`, is between, is empty, is not empty |
 | Date, date and time | is, is before, is after, is between, is in the last, is empty, is not empty |
 | Option | is one of, is none of, is empty, is not empty |
 | Yes / no | is |
 
-## Skip linked records with a Company
+A condition can also name the tool a value must come from, such as ARR from Stripe. You can set that once the other tool has synced.
 
-When a Company fails your Company conditions, its related records usually should not sync either. Two controls under **Company conditions** handle this:
+### Records with no company
 
-- **Skip linked records too**: when on, People, deals, and activity belonging to a Company that fails the conditions are skipped with it. This is on by default.
-- **Records with no linked company**: choose **Keep** or **Skip** for records GainTrace cannot link to any Company. The default is **Keep**, because initial backfills often deliver People and deals before their Companies arrive. This option appears while **Skip linked records too** is on.
+Some records arrive before their Company does, or belong to none. Under **Companies**, choose whether to **Sync** or **Skip** them. The default is **Sync**, because a first import often brings people and deals before their companies.
 
-## Set filters on a connection
+## When a record stops matching
 
-Changing filters requires workspace admin permissions. Members without settings permissions see the filters read-only.
+A Company can match today and not next month, for example when a customer churns. **When a company or person stops matching** decides what happens:
 
-<Steps>
-  <Step title="Open the connection">
-    Go to **Data > Sources** and click **Manage** on the connection you want to filter.
-  </Step>
-  <Step title="Find the Ingestion filters section">
-    Scroll to **Ingestion filters** on the connection's settings page.
-  </Step>
-  <Step title="Add Company conditions">
-    Under **Company conditions**, click **Add condition** and build your rule. If you are starting fresh, the one-click example **Try an example: only sync paying customers (MRR above $0)** seeds the most common condition.
-  </Step>
-  <Step title="Add stream filters (optional)">
-    Click **Filter a stream**, pick a stream, then click **Add rule** to add conditions on that stream's raw fields. Click **Remove** on a stream card to drop its filter.
-  </Step>
-  <Step title="Save">
-    Click **Save filters**. Nothing you build takes effect until you save, so a half-finished rule never skips records. Saved filters apply from the next sync.
-  </Step>
-</Steps>
+- **Keep it** (the default). It stays in GainTrace until you remove it.
+- **Remove from GainTrace**, right away or after 7, 30 or 90 days. If it matches again in that time, it stays.
 
-## What happens to records that do not match
+Records that no longer match are listed on the connection page, where you can remove them yourself. For some tools, including Salesforce, Intercom, Close and Pipedrive, only companies are listed. People stay until you delete them or their Company is removed.
 
-- Non-matching records are skipped during sync. They are counted but never stored as Company, People, deal, or activity records. GainTrace may keep a few raw sample values per stream for field discovery; these are captured before filtering.
-- Filters apply from the next sync after you save them. Records already in your workspace stay; saving a filter never deletes existing records.
-- Filtering happens inside GainTrace after records are read from the source, so filters reduce what lands in your workspace but do not reduce your source's API usage.
+<Warning>
+  Removing a Company also removes its people, notes, plans and health history in GainTrace, and this can't be undone. Nothing changes in the connected tool.
+</Warning>
 
-<Note>
-Filters fail open. If GainTrace cannot evaluate a condition against a record, or a saved rule cannot be read, it keeps the affected records instead of dropping them. The worst outcome of a broken filter is syncing too much, never silently losing records.
-</Note>
+Two safeguards protect your data:
 
-## Read the skipped counts
+- **A Company stays if any other tool still brings it in**, and companies you added by hand are never listed.
+- **Large removals stop.** If more than 20% of a tool's companies or people would go at once, and that's at least 5 or all of them, GainTrace removes nothing and shows **Automatic removal paused**.
 
-Once at least one record has been skipped, the **Ingestion filters** section shows a running total next to its heading, for example **1,240 skipped to date**, and each stream with its own filter shows its own count. These are cumulative totals across all syncs since the filter was set.
+A removed record isn't blocked. If it matches again, it comes back. To keep someone out whatever your filters say, [delete them](/help/records/left-out) instead.
 
-A growing skipped count means the filter is working, not that something is wrong.
+## Filters and your CRM
 
-## Filters and sync direction
-
-CRM connections show a **Sync direction** section on the same settings page, with three options:
-
-| Direction | What it does |
-|---|---|
-| **Pull only** | Read from the CRM. Nothing is ever written back. This is the default. |
-| **Two-way** | Pull from the CRM and push mapped field changes back. |
-| **Push only** | Only write mapped field changes to the CRM. |
-
-Ingestion filters apply to the pull side only: they govern what syncs into GainTrace. They never gate what GainTrace pushes back to your CRM. Write-back is controlled per field in **Field mapping**, where only mappings set to outbound or both are pushed.
-
-<Note>
-**Two-way** and **Push only** are available for Salesforce, HubSpot, and Close. Other CRM connectors are pull only for now. Enabling a push direction verifies the connection's write access first; if your CRM is connected read-only, reconnect it to grant write access.
-</Note>
-
-## Good to know
-
-- Company conditions work right away, even before the first sync. Stream filters unlock after the first sync, once the connection's real fields have been discovered.
-- Filters are per connection. If you connect the same source twice, each connection keeps its own filters.
-- Changing filters and sync direction requires workspace admin permissions; other members can view them but not edit.
-- Skipped records are never stored as records in GainTrace. To bring previously skipped records in, loosen or remove the filter, then sync again.
+Filters control only what comes in. They never affect what GainTrace writes back to your CRM. For that, use **Sync direction** and **Field mapping** on the same connection. Two-way sync is available for Salesforce, HubSpot, Close and Pipedrive.
 
 ## FAQ
 
-**Do filters delete records that already synced?**
-No. Filters apply from the next sync; existing records stay until you remove them yourself.
+**How do I know a filter is working?** The **Filters** tab shows a running total, such as **1,240 skipped so far**. A growing number means it's doing its job.
 
-**Do filters reduce my CRM API usage?**
-No. GainTrace filters after reading records from the source, so filters reduce what lands in your workspace, not the source's API quota.
+**Do filters lower my CRM's API usage?** With HubSpot and Salesforce, often yes, because GainTrace asks only for likely matches when the condition allows it. With other tools, GainTrace reads the records first, then skips the ones that don't match.
 
-**Do ingestion filters affect what GainTrace pushes back to my CRM?**
-No. They govern only the pull side; write-back is controlled per field in **Field mapping**.
+**What if a condition is broken?** GainTrace keeps the record, so a filter it can't read brings in too much rather than too little. An empty field isn't a broken condition: a Company with no MRR doesn't match **MRR > 0**, so it's left out.
 
-**Why can't I add a stream filter yet?**
-Stream filters need the connection's real fields, which GainTrace discovers during the first sync. Run one sync, then come back to add stream filters.
+**I connected the same tool twice. Do they share filters?** No. Each connection has its own.
 
-## Related articles
+## Related
 
-<CardGroup cols={2}>
-  <Card title="Integrations" href="/help/integrations/integrations">
-    Browse the catalog and manage your connected sources.
-  </Card>
-  <Card title="HubSpot" href="/help/integrations/hubspot">
-    Connect HubSpot and sync Companies, People, and deals.
-  </Card>
-  <Card title="Salesforce" href="/help/integrations/salesforce">
-    Connect Salesforce, including custom fields and objects.
-  </Card>
-  <Card title="Stripe" href="/help/integrations/stripe">
-    Bring in real revenue so conditions like MRR have data behind them.
-  </Card>
-</CardGroup>
+- [Integrations](/help/integrations/integrations)
+- [Delete and restore companies and people](/help/records/left-out)
+- [HubSpot](/help/integrations/hubspot) and [Salesforce](/help/integrations/salesforce)
+- [Billing and plans](/help/admin/billing)

@@ -1,17 +1,21 @@
 ---
 title: "Custom survey domain and white-label"
 sidebarTitle: "Custom domain"
-description: "Serve your surveys from your own domain and hide the Powered by GainTrace line with the White-label portals and surveys add-on."
+description: "Put survey and shared plan links on your own web address, and hide the Powered by GainTrace line, with the White-label portals and surveys add-on."
 keywords: ["custom survey domain", "white-label surveys", "Powered by GainTrace", "survey domain", "CNAME", "short survey link domain", "in-app survey script domain"]
 ---
 
-{/* docs-meta: sources=[src/lib/surveys/short-links.ts, src/lib/surveys/white-label.ts, src/lib/portal-domains/routing.ts, src/lib/portal-domains/actions.ts, src/lib/portal-domains/survey-owner.ts, src/lib/brand-kit/actions.ts, src/components/settings/customer-portal/DomainTab.tsx, src/components/settings/customer-portal/BrandingTab.tsx, src/components/surveys/survey-powered-by.tsx, src/config/billing.ts, src/proxy.ts, src/lib/surveys/in-app.ts, src/app/api/survey/[id]/identify/route.ts] reviewed=2026-10 */}
+{/* docs-meta: sources=[src/lib/surveys/short-links.ts, src/lib/surveys/white-label.ts, src/lib/portal-domains/routing.ts, src/lib/portal-domains/actions.ts, src/lib/portal-domains/survey-owner.ts, src/lib/brand-kit/actions.ts, src/components/settings/customer-portal/DomainTab.tsx, src/components/settings/customer-portal/BrandingTab.tsx, src/components/surveys/survey-powered-by.tsx, src/config/billing.ts, src/proxy.ts, src/lib/surveys/in-app.ts, src/app/api/survey/[id]/identify/route.ts] reviewed=2026-12 */}
 
-By default, survey links, emails and the in-app survey script all use GainTrace's address, and survey pages carry a small "Powered by GainTrace" line. The **White-label portals and surveys** add-on lets you put your own domain on all of them and hide that line. It is the same add-on that puts your customer portal on your own domain. You buy it in **Settings > Billing**.
+By default, survey links and the in-app survey script use GainTrace's web address, and survey pages carry a small "Powered by GainTrace" line. The **White-label portals and surveys** add-on lets you put your own web address on them and hide that line. It is the same add-on that puts your customer portal on your own domain. You buy it in **Settings > Billing**.
 
 <Note>
-  Custom domains aren't generally available yet. If adding a domain shows "Custom domains aren't available yet. Contact support to be enabled.", email support@gaintrace.com. Hiding Powered by GainTrace and sending from your own email domain need only the add-on.
+  Custom domains aren't generally available yet. If adding a domain shows "Custom domains aren't available yet. Contact support to be enabled.", email support@gaintrace.com. Hiding Powered by GainTrace needs only the add-on.
 </Note>
+
+<Tip>
+  Want your emails to come **from** your company's address? That's a separate setting, included in every paid plan without this add-on. See [Send email from your own domain](/help/admin/email-domain).
+</Tip>
 
 ## Set up your domain
 
@@ -29,7 +33,7 @@ Without the add-on, GainTrace refuses to connect a domain and tells you to add i
 Once the domain is verified and the add-on is active, these use `https://<your domain>`:
 
 - The short personal survey links in invitation emails, such as `https://<your domain>/s/aB3dE5gH7jK9`. A short link opens only on the domain of the workspace that sent it.
-- Survey invitation, test and reminder emails.
+- The links and images inside survey invitation, test and reminder emails, and the unsubscribe links in the emails you send.
 - The in-app survey's embed addresses, and the SDK script, which becomes `https://<your domain>/sdk/surveys.js`.
 
 New links use your domain from then on. Links you already sent on the GainTrace address keep working for good. The survey page, the embedded survey and the calls they make are served on your domain for your workspace's surveys only. Your domain never serves the GainTrace API (`/api/v1`), sign-in or the app itself, so the [API](/surveys-api) base address doesn't change.
@@ -49,5 +53,7 @@ Without the add-on, the line always shows. If the add-on ends, the line comes ba
 - New survey links use the GainTrace address straight away.
 - Your domain keeps serving for 30 days.
 - After 30 days, survey page links on your domain redirect to the same page on the GainTrace address. Survey API calls and in-app script tags that point at your domain stop working, so switch the script `src` back to the GainTrace address before then.
+
+Emails you send from your own email domain aren't affected.
 
 Resubscribing before the end of the 30 days keeps the domain live.
